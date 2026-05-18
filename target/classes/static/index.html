@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SLP Sarees | Traditional Elegance</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #7b001c;
+            --accent-color: #d4af37;
+            --bg-light: #fffaf5;
+        }
+        body {
+            background-color: var(--bg-light);
+            color: #333;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .navbar {
+            background-color: var(--primary-color);
+            padding: 15px 40px;
+        }
+        .navbar-brand img {
+            width: 90px;
+        }
+        .nav-link {
+            color: white !important;
+            margin-left: 20px;
+        }
+        .hero {
+            height: 80vh;
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)),
+                        url('https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=1400&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+        }
+        .hero h1 {
+            font-size: 4rem;
+            font-weight: bold;
+        }
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+        }
+        .btn-gold {
+            background-color: var(--accent-color);
+            color: #000;
+            font-weight: bold;
+            padding: 12px 30px;
+            border-radius: 8px;
+            border: none;
+            transition: transform 0.2s;
+        }
+        .btn-gold:hover {
+            transform: scale(1.05);
+            background-color: #c5a02e;
+        }
+        .section-title {
+            color: var(--primary-color);
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .product-card {
+            border: none;
+            border-radius: 15px;
+            transition: box-shadow 0.3s;
+            background: white;
+        }
+        .product-card:hover {
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        .product-card img {
+            height: 300px;
+            object-fit: cover;
+            border-top-left-radius: 15px;
+            border-top-right-radius: 15px;
+        }
+        .wholesale-banner {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 60px 0;
+            text-align: center;
+        }
+        footer {
+            background-color: #222;
+            color: white;
+            text-align: center;
+            padding: 30px 0;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="index.html">
+                <img src="logo.png" alt="SLP Logo">
+            </a>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <div class="navbar-nav ms-auto">
+                    <a class="nav-link" href="index.html">Home</a>
+                    <a class="nav-link" href="#products">Categories</a>
+                    <a class="nav-link" href="#wholesale">Wholesale</a>
+                    <a class="nav-link btn btn-outline-light px-3" href="login.html">Login</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div>
+            <h1>Sri Lakshmi Prasuna Sarees</h1>
+            <p>Traditional Elegance | Wholesale & Retail</p>
+            <a href="#products" class="btn btn-gold btn-lg">Shop Now</a>
+        </div>
+    </section>
+
+    <section id="products" class="container py-5">
+        <h2 class="section-title">Our Exclusive Collection</h2>
+        <div class="row row-cols-1 row-cols-md-3 row-cols-lg-4 g-4" id="productGrid">
+            <!-- Products will be loaded here from API -->
+            <div class="col text-center">
+                <p>Loading our exquisite collection...</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="wholesale" class="wholesale-banner">
+        <div class="container">
+            <h2>Bulk Orders & Wholesale</h2>
+            <p class="lead">Contact us for GST / Non-GST Special Pricing</p>
+            <button class="btn btn-gold btn-lg mt-3">Request a Quote</button>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>© 2026 Sri Lakshmi Prasuna Sarees | All Rights Reserved</p>
+        </div>
+    </footer>
+
+    <script>
+        async function loadProducts() {
+            try {
+                const response = await fetch('/api/products');
+                const products = await response.json();
+                const grid = document.getElementById('productGrid');
+                grid.innerHTML = '';
+
+                if (products.length === 0) {
+                    grid.innerHTML = '<div class="col-12 text-center"><p>No products available. Please check back later!</p></div>';
+                    return;
+                }
+
+                products.forEach(product => {
+                    grid.innerHTML += `
+                        <div class="col">
+                            <div class="card product-card h-100">
+                                <img src="${product.imageUrl || 'https://via.placeholder.com/300x400'}" class="card-img-top" alt="${product.name}">
+                                <div class="card-body">
+                                    <h5 class="card-title">${product.name}</h5>
+                                    <p class="card-text text-muted small">${product.description || ''}</p>
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <span class="fw-bold text-primary">$${product.price}</span>
+                                        <button class="btn btn-sm btn-outline-danger">Add to Cart</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                });
+            } catch (err) {
+                document.getElementById('productGrid').innerHTML = '<div class="col-12 text-center text-danger"><p>Error loading products. Please ensure the server is running.</p></div>';
+            }
+        }
+
+        window.onload = loadProducts;
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
